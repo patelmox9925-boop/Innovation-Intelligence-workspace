@@ -1,0 +1,26 @@
+{
+  "name": "innovation-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Innovation Intelligence Workspace: AI-powered duplicate project and idea detection",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "node scripts/dev.mjs",
+    "check": "node scripts/check.mjs",
+    "e2e": "node scripts/e2e.mjs",
+    "demo": "node scripts/dev.mjs --demo",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:ai": "node scripts/run-ai.mjs",
+    "dev:web": "npm run dev --prefix frontend",
+    "test": "npm test --prefix backend",
+    "test:ai": "node scripts/run-ai.mjs --test",
+    "build": "npm run build --prefix frontend",
+    "smoke": "node scripts/smoke.mjs",
+    "tokens": "node --disable-warning=ExperimentalWarning scripts/token-report.mjs",
+    "tokens:live": "node --disable-warning=ExperimentalWarning scripts/token-report.mjs --live"
+  }
+}

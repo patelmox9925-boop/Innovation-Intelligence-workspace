@@ -1,0 +1,45 @@
+{
+  "measuredOn": "2026-10-17",
+  "byTask": {
+    "query_planning": {
+      "calls": 1,
+      "input": 506,
+      "output": 700,
+      "maxCall": 1206,
+      "reasoning": "low"
+    },
+    "repo_comparison": {
+      "calls": 3,
+      "input": 2733,
+      "output": 4200,
+      "maxCall": 2336,
+      "reasoning": "low"
+    },
+    "validation": {
+      "calls": 1,
+      "input": 634,
+      "output": 500,
+      "maxCall": 1134,
+      "reasoning": "low"
+    },
+    "final_report": {
+      "calls": 2,
+      "input": 1754,
+      "output": 3600,
+      "maxCall": 2868,
+      "reasoning": "low"
+    },
+    "chat": {
+      "calls": 4,
+      "input": 7238,
+      "output": 4800,
+      "maxCall": 3171,
+      "reasoning": "low"
+    }
+  },
+  "total": {
+    "calls": 11,
+    "input": 12865,
+    "output": 13800
+  }
+}

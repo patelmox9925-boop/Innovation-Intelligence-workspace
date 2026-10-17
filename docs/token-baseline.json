@@ -1,0 +1,46 @@
+{
+  "measuredOn": "2026-10-17",
+  "note": "Before token optimisation. Offline estimate, demo data.",
+  "byTask": {
+    "query_planning": {
+      "calls": 1,
+      "input": 482,
+      "output": 1500,
+      "maxCall": 1982,
+      "reasoning": "provider default"
+    },
+    "repo_comparison": {
+      "calls": 5,
+      "input": 4447,
+      "output": 10000,
+      "maxCall": 2931,
+      "reasoning": "provider default"
+    },
+    "validation": {
+      "calls": 1,
+      "input": 632,
+      "output": 1200,
+      "maxCall": 1832,
+      "reasoning": "provider default"
+    },
+    "final_report": {
+      "calls": 2,
+      "input": 1843,
+      "output": 5000,
+      "maxCall": 3657,
+      "reasoning": "provider default"
+    },
+    "chat": {
+      "calls": 4,
+      "input": 6011,
+      "output": 4800,
+      "maxCall": 3066,
+      "reasoning": "provider default"
+    }
+  },
+  "total": {
+    "calls": 13,
+    "input": 13415,
+    "output": 22500
+  }
+}

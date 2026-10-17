@@ -1,0 +1,71 @@
+@import '@fontsource-variable/instrument-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'tailwindcss';
+
+/* Design tokens. Base is a blue-black slate; one accent (periwinkle); status colors are semantic only. */
+@theme {
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-ink: #11141b;
+  --color-surface: #181c25;
+  --color-raised: #1f2430;
+  --color-line: #2a3140;
+  --color-line-strong: #3a4357;
+  --color-text: #e6e8ec;
+  --color-muted: #9aa3b5;
+  --color-faint: #6c768a;
+
+  --color-accent: #8aa4ff;
+  --color-accent-soft: #8aa4ff22;
+  --color-ok: #5cc48c;
+  --color-warn: #e6b455;
+  --color-bad: #e8808a;
+
+  --radius-control: 6px;
+  --radius-panel: 10px;
+}
+
+html {
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-ink);
+}
+
+/* Visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}

@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local data: databases, caches, model files
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+ai-service/models/
+ai-service/.cache/
+.cache/
+*.faiss
+
+# Build output
+frontend/dist/
+dist/
+coverage/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

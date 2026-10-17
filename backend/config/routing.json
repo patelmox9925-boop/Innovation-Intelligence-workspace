@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "verifiedOn": "2026-10-17",
+  "notes": [
+    "Model IDs and limits come from each provider's official documentation on the date shown above. They change over time. Use Test on a provider to confirm your own key can call its models.",
+    "Groq free-tier table lists openai/gpt-oss-20b and openai/gpt-oss-120b at 30 RPM, 1K RPD, 8K TPM, 200K TPD. Prompts for Groq must stay small.",
+    "Gemini docs do not publish free-tier numbers. Check https://aistudio.google.com/rate-limit and set GEMINI_RPM / GEMINI_TPM / GEMINI_RPD in .env to match.",
+    "DeepSeek is pay-as-you-go with no documented free tier. It is disabled by default (DEEPSEEK_ENABLED=false).",
+    "Token policy (2026-10-17): each task sets reasoningEffort (sent as reasoning_effort to Groq gpt-oss and Gemini; DeepSeek gets nothing). Thinking tokens are billed as output and count against the output limit, so low effort plus tight output budgets is the main saving. If a model spends its whole budget thinking, the adapter retries once with 1.5x the budget. Override per task with TASK_<NAME>_REASONING in .env.",
+    "Chat (2026-10-17): output 800 -> 1200 and input 3000 -> 3800 so how-to answers (steps, risks, acceptance criteria) and the richer evidence context fit; simple questions are still asked to stay under 120 words."
+  ],
+  "providers": {
+    "groq": {
+      "label": "Groq",
+      "baseUrl": "https://api.groq.com/openai/v1",
+      "apiKeyEnv": "GROQ_API_KEY",
+      "paid": false,
+      "tokenParam": "max_completion_tokens",
+      "supportsJsonMode": true,
+      "models": {
+        "fast": "openai/gpt-oss-20b",
+        "strong": "openai/gpt-oss-120b"
+      },
+      "limits": {
+        "rpm": 30,
+        "tpm": 8000,
+        "rpd": 1000
+      },
+      "docs": "https://console.groq.com/docs/rate-limits",
+      "reasoning": {
+        "param": "reasoning_effort",
+        "extra": {
+          "include_reasoning": false
+        },
+        "docs": "https://console.groq.com/docs/reasoning"
+      }
+    },
+    "gemini": {
+      "label": "Google Gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai",
+      "apiKeyEnv": "GEMINI_API_KEY",
+      "paid": false,
+      "tokenParam": "max_tokens",
+      "supportsJsonMode": false,
+      "models": {
+        "fast": "gemini-3.5-flash-lite",
+        "strong": "gemini-3.8-flash"
+      },
+      "limits": {},
+      "docs": "https://ai.google.dev/gemini-api/docs/rate-limits",
+      "reasoning": {
+        "param": "reasoning_effort",
+        "docs": "https://ai.google.dev/gemini-api/docs/openai"
+      }
+    },
+    "deepseek": {
+      "label": "DeepSeek",
+      "baseUrl": "https://api.deepseek.com",
+      "apiKeyEnv": "DEEPSEEK_API_KEY",
+      "paid": true,
+      "enabledEnv": "DEEPSEEK_ENABLED",
+      "tokenParam": "max_tokens",
+      "supportsJsonMode": true,
+      "models": {
+        "fast": "deepseek-flash",
+        "strong": "deepseek-v4-pro"
+      },
+      "limits": {},
+      "docs": "https://api-docs.deepseek.com/quick_start/pricing/"
+    }
+  },
+  "tasks": {
+    "query_planning": {
+      "description": "Generate GitHub search queries and capability sub-queries from a project idea.",
+      "route": [
+        {
+          "provider": "groq",
+          "tier": "fast"
+        },
+        {
+          "provider": "gemini",
+          "tier": "fast"
+        },
+        {
+          "provider": "deepseek",
+          "tier": "fast"
+        }
+      ],
+      "maxInputTokens": 1500,
+      "maxOutputTokens": 700,
+      "temperature": 0.3,
+      "json": true,
+      "cacheTtlHours": 168,
+      "dailyRequestBudget": 100,
+      "reasoningEffort": "low"
+    },
+    "repo_comparison": {
+      "description": "Compare the idea with retrieved repository evidence: overlap, approach, gaps.",
+      "route": [
+        {
+          "provider": "gemini",
+          "tier": "strong"
+        },
+        {
+          "provider": "groq",
+          "tier": "strong"
+        },
+        {
+          "provider": "deepseek",
+          "tier": "strong"
+        }
+      ],
+      "maxInputTokens": 3500,
+      "maxOutputTokens": 1400,
+      "temperature": 0.2,
+      "json": true,
+      "cacheTtlHours": 72,
+      "dailyRequestBudget": 150,
+      "reasoningEffort": "low"
+    },
+    "final_report": {
+      "description": "Synthesize verified evidence into the final report and blueprint.",
+      "route": [
+        {
+          "provider": "gemini",
+          "tier": "strong"
+        },
+        {
+          "provider": "groq",
+          "tier": "strong"
+        },
+        {
+          "provider": "deepseek",
+          "tier": "strong"
+        }
+      ],
+      "maxInputTokens": 4500,
+      "maxOutputTokens": 1800,
+      "temperature": 0.3,
+      "json": true,
+      "cacheTtlHours": 72,
+      "dailyRequestBudget": 60,
+      "reasoningEffort": "low"
+    },
+    "chat": {
+      "description": "Follow-up questions in the refinement conversation.",
+      "route": [
+        {
+          "provider": "groq",
+          "tier": "fast"
+        },
+        {
+          "provider": "gemini",
+          "tier": "fast"
+        },
+        {
+          "provider": "deepseek",
+          "tier": "fast"
+        }
+      ],
+      "maxInputTokens": 3800,
+      "maxOutputTokens": 1200,
+      "temperature": 0.5,
+      "json": false,
+      "cacheTtlHours": 0,
+      "dailyRequestBudget": 300,
+      "reasoningEffort": "low"
+    },
+    "validation": {
+      "description": "Second-opinion check of important conclusions against collected evidence. Run on a different provider than the one that produced the conclusion.",
+      "route": [
+        {
+          "provider": "groq",
+          "tier": "strong"
+        },
+        {
+          "provider": "gemini",
+          "tier": "strong"
+        },
+        {
+          "provider": "deepseek",
+          "tier": "strong"
+        }
+      ],
+      "maxInputTokens": 2500,
+      "maxOutputTokens": 500,
+      "temperature": 0.0,
+      "json": true,
+      "cacheTtlHours": 72,
+      "dailyRequestBudget": 40,
+      "reasoningEffort": "low"
+    },
+    "ping": {
+      "description": "Tiny connectivity test used by Settings > Test provider.",
+      "route": [
+        {
+          "provider": "groq",
+          "tier": "fast"
+        }
+      ],
+      "maxInputTokens": 200,
+      "maxOutputTokens": 400,
+      "temperature": 0,
+      "json": false,
+      "cacheTtlHours": 0,
+      "dailyRequestBudget": 50,
+      "reasoningEffort": "low"
+    }
+  }
+}
